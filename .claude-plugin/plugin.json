@@ -1,0 +1,32 @@
+{
+  "name": "adcopilot-hubspot",
+  "version": "0.1.0",
+  "description": "HubSpot CRM revenue and leads in your AI client, through AdCopilot. Today it reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, the open pipeline, deal stages, new contacts, the lifecycle funnel and form conversions by the traffic source HubSpot recorded, and whether HubSpot captures the Google ad click id. It never returns a person's name, an email or a phone number. It can set HubSpot's revenue beside your Google Ads spend as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads. Made by Atromx Intelligence, not by HubSpot.",
+  "author": {
+    "name": "Atromx Intelligence",
+    "url": "https://adcopilot.cloud"
+  },
+  "homepage": "https://adcopilot.cloud",
+  "documentationUrl": "https://adcopilot.cloud/docs/",
+  "privacyPolicyUrl": "https://adcopilot.cloud/privacy",
+  "termsOfServiceUrl": "https://adcopilot.cloud/terms",
+  "supportUrl": "https://adcopilot.cloud/contact",
+  "repository": "https://github.com/AtromxIntelligence/adcopilot-hubspot-plugin",
+  "license": "MIT",
+  "keywords": [
+    "hubspot",
+    "crm",
+    "deal-pipeline",
+    "closed-won-revenue",
+    "lead-counts",
+    "lifecycle-stages",
+    "form-conversions",
+    "traffic-sources",
+    "google-ads",
+    "click-tracking",
+    "revenue-reporting",
+    "adcopilot"
+  ],
+  "displayName": "AdCopilot for HubSpot",
+  "icon": "./.claude-plugin/icon.png"
+}
