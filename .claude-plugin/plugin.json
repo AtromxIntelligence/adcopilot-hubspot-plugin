@@ -1,7 +1,7 @@
 {
   "name": "adcopilot-hubspot",
   "version": "0.1.0",
-  "description": "HubSpot CRM revenue and leads in your AI client, through AdCopilot. Today it reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, the open pipeline, deal stages, new contacts, the lifecycle funnel and form conversions by the traffic source HubSpot recorded, and whether HubSpot captures the Google ad click id. It never returns a person's name, an email or a phone number. It can set HubSpot's revenue beside your Google Ads spend as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads. Made by Atromx Intelligence, not by HubSpot.",
+  "description": "HubSpot CRM revenue and leads in your AI client, through AdCopilot. Today it reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, the open pipeline, new contacts, the lifecycle funnel and form conversions by the traffic source HubSpot recorded, whether HubSpot captures the Google ad click id, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email or a phone number. It can set HubSpot's revenue beside your Google Ads spend as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads. Made by Atromx Intelligence, not by HubSpot.",
   "author": {
     "name": "Atromx Intelligence",
     "url": "https://adcopilot.cloud"

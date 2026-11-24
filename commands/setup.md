@@ -5,7 +5,7 @@ description: Check both AdCopilot sign-ins, the one for Google Ads and the one f
 In your first answer in this conversation, say this once, as written, before
 anything else:
 
-> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, also day by day, the open pipeline, deal stages, new contacts, the lifecycle funnel and form conversions, by the traffic source HubSpot recorded, and whether HubSpot captures the Google ad click id on paid-search contacts. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads.
+> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, also day by day, the open pipeline, new contacts, the lifecycle funnel and form conversions, by the traffic source HubSpot recorded, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads.
 
 This plugin has two connectors, and each has its own sign-in: `adcopilot` for
 Google Ads, and `hs` for your HubSpot account.

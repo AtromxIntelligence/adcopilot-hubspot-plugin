@@ -14,7 +14,7 @@ enough to report on. Part of the answer is a read from the HubSpot connector (th
 In your first answer in this conversation, say this once, as written, before
 anything else:
 
-> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, also day by day, the open pipeline, deal stages, new contacts, the lifecycle funnel and form conversions, by the traffic source HubSpot recorded, and whether HubSpot captures the Google ad click id on paid-search contacts. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads.
+> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, also day by day, the open pipeline, new contacts, the lifecycle funnel and form conversions, by the traffic source HubSpot recorded, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads.
 
 Do not repeat it in later answers unless they ask what this plugin can do.
 
@@ -85,7 +85,7 @@ For record-level work, such as one deal, one contact or a note, the customer can
 
 - Never save a figure, or anything read from HubSpot, into AdCopilot: no session note and no profile field. Never pass one to another tool: not to `save_org_context`, not to `sheets_export`, and not to a Google Ads, Analytics, Search Console or Tag Manager tool. Answer the customer from them here.
 - Never ask for, accept or repeat a click id, an email or any other contact detail.
-- Never give a link from memory, beyond HubSpot's three pages above.
+- Never give a link from memory.
 
 ## Changes
 

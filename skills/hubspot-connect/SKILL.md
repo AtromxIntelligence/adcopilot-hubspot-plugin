@@ -17,7 +17,7 @@ this AI client.
 In your first answer in this conversation, say this once, as written, before
 anything else:
 
-> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, also day by day, the open pipeline, deal stages, new contacts, the lifecycle funnel and form conversions, by the traffic source HubSpot recorded, and whether HubSpot captures the Google ad click id on paid-search contacts. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads.
+> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, also day by day, the open pipeline, new contacts, the lifecycle funnel and form conversions, by the traffic source HubSpot recorded, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads.
 
 Do not repeat it in later answers unless they ask what this plugin can do.
 
@@ -63,13 +63,17 @@ say. Never answer it from memory.
   screen says the customer cannot install it, they ask a Super Admin of their
   HubSpot account.
 - AdCopilot asks HubSpot for read access to deals and contacts and to their
-  property definitions, and nothing more.
+  property definitions, and to leads where the HubSpot plan has them, and nothing
+  more.
   It returns counts and totals only.
 - AdCopilot reads the customer's main HubSpot account. If a read says that
   AdCopilot doesn't read developer test or sandbox accounts, pass that on: they
   connect their main HubSpot account instead. If a read says AdCopilot couldn't
   confirm the account's type yet, pass that on as sent, and never call it a test
   account.
+- If a read says this connection can't read leads, pass that on as sent. HubSpot
+  gives that access only on Sales Hub Professional or Enterprise, and only to a
+  connection made after AdCopilot asked for it.
 - If some HubSpot tools are missing from the AI client's list, that proves
   nothing: the list can be cached or out of date. Call `hubspot_get_context`
   anyway and believe what it says.
@@ -79,15 +83,16 @@ say. Never answer it from memory.
 Say it in plain words when the customer asks, and nothing beyond it. AdCopilot's
 page before HubSpot's screen is the full text.
 
-- AdCopilot reads the customer's HubSpot deals and contacts, read only, each time
-  they or their AI assistant asks, tasks they schedule included, and returns
+- AdCopilot reads the customer's HubSpot deals and contacts, and their leads
+  where their HubSpot plan has them, read only, each time they or their AI
+  assistant asks, tasks they schedule included, and returns
   counts and totals only: never a person's name, email or phone number. Nothing
   is changed in HubSpot.
 - Every 6 days, on its own, it reads the HubSpot account's details and renews
   HubSpot's sign-in.
 - It keeps the HubSpot sign-in and the HubSpot account's id, name, currency, time
   zone and hosting location, encrypted, and a 180-day log of which tool ran, with
-  no HubSpot data in it. It keeps no deals, no contacts and no results.
+  no HubSpot data in it. It keeps no deals, no contacts, no leads and no results.
 - Disconnecting on the AdCopilot dashboard deletes the HubSpot sign-in at once.
   When no other AdCopilot connection holds that HubSpot account, AdCopilot also
   removes its app from it, and HubSpot may email that account's admins about it.

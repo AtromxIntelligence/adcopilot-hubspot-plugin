@@ -12,10 +12,9 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
 ## What it does today
 
 - **Reads your HubSpot account, read only, as counts and totals**
-  (`hubspot_get_context`, `hubspot_list_pipelines`, `hubspot_revenue_summary`):
-  which account is connected, with its currency and time zone; your deal
-  pipelines and their stages; closed-won revenue in a period and the open
-  pipeline now, per currency.
+  (`hubspot_get_context`, `hubspot_revenue_summary`): which account is
+  connected, with its currency and time zone; closed-won revenue in a period
+  and the open pipeline now, per currency and by pipeline.
 - **Groups revenue, pipeline and leads by the source HubSpot recorded**
   (`hubspot_revenue_by_source`, `hubspot_lead_counts`,
   `hubspot_lifecycle_funnel`, `hubspot_form_conversions`): paid search against
@@ -32,12 +31,16 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
   (`hubspot_tracking_health`): how many paid-search contacts carry a Google ad
   click id and how many deals carry a recorded source, as counts and shares, and
   which of HubSpot's own screens to open for auto-tracking and conversion events.
+- **Counts HubSpot leads, where your HubSpot plan has them**
+  (`hubspot_leads_counts`): leads created in a period, on Sales Hub Professional
+  or Enterprise, by the pipeline and stage each is in now, given as HubSpot's
+  own ids, counts only. A lead here is HubSpot's Leads object, not a new contact.
 
 ## What it does not read
 
 Every skill and command opens with this, once:
 
-> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, also day by day, the open pipeline, deal stages, new contacts, the lifecycle funnel and form conversions, by the traffic source HubSpot recorded, and whether HubSpot captures the Google ad click id on paid-search contacts. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads.
+> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, also day by day, the open pipeline, new contacts, the lifecycle funnel and form conversions, by the traffic source HubSpot recorded, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads.
 
 From HubSpot it never returns a person's name, an email, a phone number, a deal
 or company name, an owner, a page address or a click id's value, and it reads no
@@ -72,9 +75,9 @@ sign in to `adcopilot` and to `hs`, which Claude Code shows as
 **Then, once,** connect Google Ads in AdCopilot at https://app.adcopilot.cloud,
 and connect your HubSpot login: the `setup` command gives you the link. AdCopilot
 asks HubSpot for read access to deals and contacts and to their property
-definitions. HubSpot decides who in your
-HubSpot account may install an app; if its screen refuses, ask a Super Admin of
-your HubSpot account.
+definitions, and to leads where your HubSpot plan has them. HubSpot decides who
+in your HubSpot account may install an app; if its screen refuses, ask a Super
+Admin of your HubSpot account.
 
 ## Already use another AdCopilot plugin?
 
@@ -110,6 +113,7 @@ is Google's. A figure you give it is labelled as yours.
 - "Which of my HubSpot forms turn visitors into contacts?"
 - "Set HubSpot's paid-search pipeline beside my Google Ads spend, campaign by campaign."
 - "Is HubSpot capturing the Google click id on my paid-search contacts?"
+- "How many HubSpot leads were created last month, by stage?"
 
 ## What it will not do
 
@@ -129,11 +133,11 @@ is Google's. A figure you give it is labelled as yours.
 The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in.
 
 The HubSpot connector at mcp.adcopilot.cloud/hubspot/mcp reads your HubSpot deals
-and contacts with your own HubSpot sign-in, read only, and returns counts and
-totals. AdCopilot keeps your HubSpot sign-in and your HubSpot account's id, name,
-currency, time zone and hosting location, encrypted, and a 180-day log of which
-tool ran, with no HubSpot data in it. It keeps no deals, no contacts and no
-results. Every 6 days, on its own, it reads your HubSpot account's details and
+and contacts, and your leads where your HubSpot plan has them, with your own
+HubSpot sign-in, read only, and returns counts and totals. AdCopilot keeps your
+HubSpot sign-in and your HubSpot account's id, name, currency, time zone and
+hosting location, encrypted, and a 180-day log of which tool ran, with no HubSpot
+data in it. It keeps no deals, no contacts, no leads and no results. Every 6 days, on its own, it reads your HubSpot account's details and
 renews HubSpot's sign-in. Disconnecting in AdCopilot deletes the HubSpot sign-in
 at once; when no other AdCopilot connection holds that HubSpot account, AdCopilot
 also removes its app from it, and HubSpot may email that account's admins about
@@ -155,7 +159,7 @@ To report a security problem, write to support@adcopilot.cloud rather than openi
 
 ## Version
 
-**0.1.0 (2026-11-15, written against AdCopilot PUSH-RELEASE, live since PUSH-DATE)**: the first release. The `hs` connector at https://mcp.adcopilot.cloud/hubspot/mcp beside `adcopilot`, with ten reads of your HubSpot account, all read only, as counts and totals. Four skills, `hubspot-connect`, `hubspot-pipeline-by-source`, `hubspot-google-join` and `hubspot-tracking-check`, and two commands, `setup` and `pipeline`. HubSpot's help pages were read on 27 October 2026.
+**0.1.0 (2026-11-25, written against AdCopilot v2.46.45, live since 2026-11-25)**: the first release. The `hs` connector at https://mcp.adcopilot.cloud/hubspot/mcp beside `adcopilot`, with ten tools, all read only: `hubspot_get_context` and nine reads of your HubSpot account, as counts and totals. Four skills, `hubspot-connect`, `hubspot-pipeline-by-source`, `hubspot-google-join` and `hubspot-tracking-check`, and two commands, `setup` and `pipeline`. HubSpot's help pages were read on 27 October 2026.
 
 ## Licence
 
