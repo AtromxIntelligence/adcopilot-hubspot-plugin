@@ -15,7 +15,7 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
   (`hubspot_get_context`, `hubspot_revenue_summary`): which account is
   connected, with its currency and time zone; closed-won revenue in a period
   and the open pipeline now, per currency and by pipeline.
-- **Groups revenue, pipeline and leads by the source HubSpot recorded**
+- **Groups revenue, pipeline and new contacts by the source HubSpot recorded**
   (`hubspot_revenue_by_source`, `hubspot_lead_counts`,
   `hubspot_lifecycle_funnel`, `hubspot_form_conversions`): paid search against
   organic search, referrals, direct traffic and the rest; new contacts by
@@ -97,8 +97,9 @@ named `/adcopilot-hubspot:setup` and `/adcopilot-hubspot:pipeline`.
 
 Four skills. `hubspot-connect` connects your HubSpot login and passes on the link,
 the plan line and any reconnect reason exactly as the HubSpot connector sends
-them. `hubspot-pipeline-by-source` reports revenue, pipeline and leads by the
-source HubSpot recorded. `hubspot-google-join` sets HubSpot's revenue beside your
+them. `hubspot-pipeline-by-source` reports revenue, pipeline and new contacts by
+the source HubSpot recorded, and HubSpot's Leads by stage where your plan has
+them. `hubspot-google-join` sets HubSpot's revenue beside your
 Google Ads spend for the same dates. `hubspot-tracking-check` checks whether
 HubSpot captures your Google Ads traffic. Every skill that uses a tool starts with
 its connector's first call, `get_org_context` or `hubspot_get_context`.

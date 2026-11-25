@@ -1,12 +1,12 @@
 ---
 name: hubspot-pipeline-by-source
-description: Report the customer's HubSpot closed-won revenue, open pipeline and new leads by the traffic source HubSpot recorded, read only, as counts and totals - paid search against organic, referrals and direct, the lifecycle funnel, the forms that turn visitors into contacts and, where their HubSpot plan has them, HubSpot leads by stage. Use when the user asks how much revenue or pipeline HubSpot records from paid search or another source, about closed-won deals, new leads, MQLs and SQLs, the lifecycle funnel, HubSpot's Leads, or which forms convert.
+description: Report the customer's HubSpot closed-won revenue, open pipeline and new contacts by the traffic source HubSpot recorded, read only, as counts and totals - paid search against organic, referrals and direct, the lifecycle funnel, the forms that turn visitors into contacts and, where their HubSpot plan has them, HubSpot leads by stage. Use when the user asks how much revenue or pipeline HubSpot records from paid search or another source, about closed-won deals, new leads, MQLs and SQLs, the lifecycle funnel, HubSpot's Leads, or which forms convert.
 ---
 
 # HubSpot pipeline and revenue by source
 
 The customer wants to know what HubSpot records about revenue, pipeline and
-leads, and where they came from. Everything here comes from the HubSpot connector
+new contacts, and where they came from, or about HubSpot's Leads. Everything here comes from the HubSpot connector
 (the `hs` entry), read only, from the customer's own HubSpot account, as counts
 and totals.
 

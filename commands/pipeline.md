@@ -1,5 +1,5 @@
 ---
-description: Report your HubSpot closed-won revenue, open pipeline and new leads by the traffic source HubSpot recorded, read only, as counts and totals.
+description: Report your HubSpot closed-won revenue, open pipeline and new contacts by the traffic source HubSpot recorded, read only, as counts and totals.
 ---
 
 Follow the `hubspot-pipeline-by-source` skill.
