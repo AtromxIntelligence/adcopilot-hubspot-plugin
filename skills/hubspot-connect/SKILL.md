@@ -17,7 +17,7 @@ this AI client.
 In your first answer in this conversation, say this once, as written, before
 anything else:
 
-> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, also day by day, the open pipeline, new contacts, the lifecycle funnel and form conversions, by the traffic source HubSpot recorded, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads.
+> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, the open pipeline and form conversions by the traffic source HubSpot recorded, closed-won revenue day by day, new contacts and the lifecycle funnel from every source and from paid search alone, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's figures beside your Google Ads spend, each named with its own source, and gives a revenue-to-spend ratio for reporting only. It changes nothing in HubSpot or in Google Ads.
 
 Do not repeat it in later answers unless they ask what this plugin can do.
 
@@ -49,8 +49,9 @@ sentence it gives you.
   answer has `accounts_url`, give it exactly as sent; otherwise say
   `https://app.adcopilot.cloud`.
 - `suspended`: pass on `suspended_line` exactly as sent, and no more.
-- `not_available`: say that HubSpot is not available for this workspace, and no
-  more. Never guess why.
+- `not_available`: when the answer has `ai_hold_line`, pass it on exactly as
+  sent, and no more; otherwise say that HubSpot is not available for this
+  workspace, and no more. Never guess why.
 - `ready`: say which HubSpot account is connected, with its currency and time
   zone, and offer the `hubspot-pipeline-by-source` skill.
 
@@ -65,7 +66,7 @@ say. Never answer it from memory.
 - AdCopilot asks HubSpot for read access to deals and contacts and to their
   property definitions, and to leads where the HubSpot plan has them, and nothing
   more.
-  It returns counts and totals only.
+  It returns counts and totals, never a person's name, email or phone number.
 - AdCopilot reads the customer's main HubSpot account. If a read says that
   AdCopilot doesn't read developer test or sandbox accounts, pass that on: they
   connect their main HubSpot account instead. If a read says AdCopilot couldn't
@@ -86,7 +87,7 @@ page before HubSpot's screen is the full text.
 - AdCopilot reads the customer's HubSpot deals and contacts, and their leads
   where their HubSpot plan has them, read only, each time they or their AI
   assistant asks, tasks they schedule included, and returns
-  counts and totals only: never a person's name, email or phone number. Nothing
+  counts and totals, never a person's name, email or phone number. Nothing
   is changed in HubSpot.
 - Every 6 days, on its own, it reads the HubSpot account's details and renews
   HubSpot's sign-in.
@@ -117,8 +118,8 @@ For record-level work, such as one deal, one contact or a note, the customer can
 
 ## Changes
 
-This skill changes nothing, anywhere: the HubSpot connector only reads, and it
-deletes nothing. Never say that a change was made to a deal, a contact, a
+This skill changes nothing in HubSpot or in Google Ads: the HubSpot connector
+only reads, and it deletes nothing. Never say that a change was made to a deal, a contact, a
 pipeline or a setting.
 
 ## What this cannot see

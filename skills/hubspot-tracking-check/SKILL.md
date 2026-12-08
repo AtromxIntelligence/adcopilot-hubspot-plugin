@@ -14,7 +14,7 @@ enough to report on. Part of the answer is a read from the HubSpot connector (th
 In your first answer in this conversation, say this once, as written, before
 anything else:
 
-> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, also day by day, the open pipeline, new contacts, the lifecycle funnel and form conversions, by the traffic source HubSpot recorded, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads.
+> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, the open pipeline and form conversions by the traffic source HubSpot recorded, closed-won revenue day by day, new contacts and the lifecycle funnel from every source and from paid search alone, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's figures beside your Google Ads spend, each named with its own source, and gives a revenue-to-spend ratio for reporting only. It changes nothing in HubSpot or in Google Ads.
 
 Do not repeat it in later answers unless they ask what this plugin can do.
 
@@ -45,8 +45,9 @@ never ask for one.
 
 - Say each count and share as HubSpot recorded it, with the period, and name
   HubSpot as the source. Never call it a measurement of AdCopilot's.
-- A low share of paid-search contacts with a click id means HubSpot is not getting
-  Google's click id on many visits. A low share of deals with a source means many
+- A low share of paid-search contacts with a click id can mean Google Ads
+  auto-tagging is off, or that many paid-search contacts came from another search
+  ad network, whose clicks carry no Google click id: pass on `click_id_note`. A low share of deals with a source means many
   deals were created without a contact's visit behind them, or by hand or import.
   Say what the figures show, and no more.
 - The source is HubSpot's own record of each contact's visit (a deal carries its contact's), and people can edit it by hand; contacts imported or created through HubSpot's API land in offline sources. Say so when you quote a source, and never call it a measurement.
@@ -58,8 +59,9 @@ There is no API for HubSpot's ads tool, so AdCopilot cannot read these. Ask the
 customer to open them, and to tell you what they see. From HubSpot's help pages,
 read 27 October 2026:
 
-- **Auto-tracking.** In HubSpot, open Marketing, then Ads, and check that the
-  Google Ads account is connected there with auto-tracking on. HubSpot tracks
+- **Auto-tracking.** In HubSpot, click the settings icon, then in the left
+  sidebar Marketing, then Ads, and check that the Google Ads account is listed
+  there with its Auto tracking switch on. HubSpot tracks
   Google Ads by adding a tracking template to each campaign, which also shows in
   Google Ads' change history. HubSpot counts only clicks made after auto-tracking
   was switched on.
@@ -73,7 +75,7 @@ read 27 October 2026:
   which lifecycle-stage or form events HubSpot sends to Google Ads. HubSpot sends
   lifecycle-stage events with a fixed value, not the deal's amount.
 
-HubSpot's own help pages, "Track and report on Google Ads in HubSpot", "Ad
+HubSpot's own help pages, "Track and report on your Google ads in HubSpot", "Ad
 tracking in HubSpot" and "Create and sync ad conversion events with your Google
 Ads account", say the same, read 27 October 2026. HubSpot can change its screens:
 if the customer cannot find one, send them to those pages by name in HubSpot's
@@ -89,8 +91,8 @@ For record-level work, such as one deal, one contact or a note, the customer can
 
 ## Changes
 
-This skill changes nothing, anywhere: it calls only tools that read, and it
-deletes nothing. Every change is proposed first, with what it changes and how to
+This skill changes nothing in HubSpot or in Google Ads: it calls only tools
+that read, and it deletes nothing. Every change is proposed first, with what it changes and how to
 undo it, and is applied only after the customer's explicit yes in this
 conversation; this skill proposes none. Changes in HubSpot's own screens are the
 customer's to make there.

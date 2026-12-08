@@ -1,6 +1,6 @@
 {
   "name": "adcopilot-hubspot-plugin",
-  "description": "AdCopilot for HubSpot: your CRM's closed-won revenue, open pipeline, new contacts and form conversions by recorded traffic source, read only and as counts and totals, beside your Google Ads spend for reporting. Made by Atromx Intelligence, not by HubSpot.",
+  "description": "AdCopilot for HubSpot: your CRM's closed-won revenue, open pipeline and form conversions by recorded traffic source, and new contacts from paid search against every source, read only and as counts and totals, beside your Google Ads spend for reporting. Made by Atromx Intelligence, not by HubSpot.",
   "owner": {
     "name": "Atromx Intelligence",
     "url": "https://adcopilot.cloud"
@@ -9,7 +9,7 @@
     {
       "name": "adcopilot-hubspot",
       "source": "./",
-      "description": "Reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, the open pipeline, new contacts, the lifecycle funnel and form conversions by the traffic source HubSpot recorded, and whether it captures the Google ad click id, beside Google Ads spend for reporting. It changes nothing in HubSpot.",
+      "description": "Reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, the open pipeline and form conversions by the traffic source HubSpot recorded, new contacts and the lifecycle funnel from every source and from paid search alone, and whether it captures the Google ad click id, beside Google Ads spend for reporting. It changes nothing in HubSpot.",
       "category": "Marketing"
     }
   ]

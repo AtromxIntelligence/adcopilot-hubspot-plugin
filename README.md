@@ -2,8 +2,10 @@
 
 HubSpot CRM revenue and leads in your AI client, through AdCopilot. This plugin
 gives Claude the steps to read the HubSpot account you connect, read only, as
-counts and totals, by the traffic source HubSpot recorded, and to set HubSpot's
-revenue beside your Google Ads spend as a revenue-to-spend ratio for reporting.
+counts and totals (revenue, pipeline and form conversions by the traffic source
+HubSpot recorded; new contacts from every source and from paid search alone),
+and to set HubSpot's revenue beside your Google Ads spend as a revenue-to-spend
+ratio for reporting.
 It works through two connectors: the AdCopilot connector, which reaches your
 Google products, and a HubSpot connector, which reads your HubSpot account.
 
@@ -15,17 +17,18 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
   (`hubspot_get_context`, `hubspot_revenue_summary`): which account is
   connected, with its currency and time zone; closed-won revenue in a period
   and the open pipeline now, per currency and by pipeline.
-- **Groups revenue, pipeline and new contacts by the source HubSpot recorded**
-  (`hubspot_revenue_by_source`, `hubspot_lead_counts`,
+- **Groups revenue and pipeline by the source HubSpot recorded, and counts new
+  contacts** (`hubspot_revenue_by_source`, `hubspot_lead_counts`,
   `hubspot_lifecycle_funnel`, `hubspot_form_conversions`): paid search against
   organic search, referrals, direct traffic and the rest; new contacts by
-  lifecycle stage; how many reached each stage; and which forms turn visitors
-  into contacts.
+  lifecycle stage and how many reached each stage, from every source and from
+  paid search alone; and which forms turn visitors into contacts, by source.
 - **Sets HubSpot's revenue beside Google Ads spend** for the same dates
   (`hubspot_paid_search_pipeline`, `hubspot_revenue_daily`, and `get_org_context`
   and `performance_report` on the AdCopilot connector): two figures from two
   systems, each named, campaign by campaign where HubSpot recorded the Google
-  campaign's name, and a revenue-to-spend ratio for reporting. The two are never
+  campaign's name (a name over 80 characters is shown unmatched), and a
+  revenue-to-spend ratio for reporting. The two are never
   added together.
 - **Checks whether HubSpot captures Google Ads traffic**
   (`hubspot_tracking_health`): how many paid-search contacts carry a Google ad
@@ -40,7 +43,7 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
 
 Every skill and command opens with this, once:
 
-> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, also day by day, the open pipeline, new contacts, the lifecycle funnel and form conversions, by the traffic source HubSpot recorded, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's revenue beside your Google Ads spend only as a revenue-to-spend ratio for reporting. It changes nothing in HubSpot or in Google Ads.
+> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, the open pipeline and form conversions by the traffic source HubSpot recorded, closed-won revenue day by day, new contacts and the lifecycle funnel from every source and from paid search alone, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's figures beside your Google Ads spend, each named with its own source, and gives a revenue-to-spend ratio for reporting only. It changes nothing in HubSpot or in Google Ads.
 
 From HubSpot it never returns a person's name, an email, a phone number, a deal
 or company name, an owner, a page address or a click id's value, and it reads no
@@ -97,8 +100,9 @@ named `/adcopilot-hubspot:setup` and `/adcopilot-hubspot:pipeline`.
 
 Four skills. `hubspot-connect` connects your HubSpot login and passes on the link,
 the plan line and any reconnect reason exactly as the HubSpot connector sends
-them. `hubspot-pipeline-by-source` reports revenue, pipeline and new contacts by
-the source HubSpot recorded, and HubSpot's Leads by stage where your plan has
+them. `hubspot-pipeline-by-source` reports revenue and pipeline by
+the source HubSpot recorded, new contacts from every source and from paid
+search alone, and HubSpot's Leads by stage where your plan has
 them. `hubspot-google-join` sets HubSpot's revenue beside your
 Google Ads spend for the same dates. `hubspot-tracking-check` checks whether
 HubSpot captures your Google Ads traffic. Every skill that uses a tool starts with
@@ -160,7 +164,7 @@ To report a security problem, write to support@adcopilot.cloud rather than openi
 
 ## Version
 
-**0.1.0 (2026-11-25, written against AdCopilot v2.46.45, live since 2026-11-25)**: the first release. The `hs` connector at https://mcp.adcopilot.cloud/hubspot/mcp beside `adcopilot`, with ten tools, all read only: `hubspot_get_context` and nine reads of your HubSpot account, as counts and totals. Four skills, `hubspot-connect`, `hubspot-pipeline-by-source`, `hubspot-google-join` and `hubspot-tracking-check`, and two commands, `setup` and `pipeline`. HubSpot's help pages were read on 27 October 2026.
+**0.1.0 (2026-12-08, written against AdCopilot v2.46.45, live since 2026-11-26)**: the first release. The `hs` connector at https://mcp.adcopilot.cloud/hubspot/mcp beside `adcopilot`, with ten tools, all read only: `hubspot_get_context` and nine reads of your HubSpot account, as counts and totals. Four skills, `hubspot-connect`, `hubspot-pipeline-by-source`, `hubspot-google-join` and `hubspot-tracking-check`, and two commands, `setup` and `pipeline`. HubSpot's help pages were read on 27 October 2026.
 
 ## Licence
 
