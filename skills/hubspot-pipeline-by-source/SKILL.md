@@ -22,7 +22,7 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 ## Start
 
 Call `hubspot_get_context` first, with
-`source: "claude-plugin/adcopilot-hubspot/0.1.0"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-hubspot/0.1.1"`. Send `source` exactly as
 written. This plugin schedules nothing. In a run started by a scheduled task with
 nobody there to answer, send `source: "claude-scheduled"` instead and change
 nothing. Unless its `next_step` is `ready`, use the `hubspot-connect` skill's step for
@@ -75,8 +75,6 @@ account's time zone.
 To set HubSpot's figures beside Google Ads spend, use the `hubspot-google-join`
 skill, and only that skill. To check whether HubSpot captures Google Ads visits
 at all, use the `hubspot-tracking-check` skill.
-
-For record-level work, such as one deal, one contact or a note, the customer can add HubSpot's own connector to their AI client beside this one. This plugin never calls HubSpot's connector and never passes it anything.
 
 ## Never
 
