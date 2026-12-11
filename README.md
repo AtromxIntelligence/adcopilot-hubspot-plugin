@@ -53,10 +53,6 @@ zone. The source is HubSpot's own record of each contact's visit, which people c
 edit by hand: it is not a measurement of AdCopilot's and not proof that an ad
 caused a sale.
 
-For record-level work, such as one deal, one contact or a note, you can add
-HubSpot's own connector to your AI client beside this one. This plugin never calls
-it and never passes it anything.
-
 ## Plans
 
 The plugin is free (MIT). The AdCopilot connector is a hosted service.
@@ -163,6 +159,8 @@ or write to support@adcopilot.cloud.
 To report a security problem, write to support@adcopilot.cloud rather than opening a public issue.
 
 ## Version
+
+**0.1.1 (2026-12-11)**: wording only. The skills and commands say in words where to go, instead of web addresses and commands to type; the links and install steps stay in this README and in the plugin's listing. The sentences and links the HubSpot connector sends are shown to you as text, and the skills no longer suggest adding another connector. What the plugin reads, the tools it uses, and what it never does did not change.
 
 **0.1.0 (2026-12-08, written against AdCopilot v2.46.45, live since 2026-11-26)**: the first release. The `hs` connector at https://mcp.adcopilot.cloud/hubspot/mcp beside `adcopilot`, with ten tools, all read only: `hubspot_get_context` and nine reads of your HubSpot account, as counts and totals. Four skills, `hubspot-connect`, `hubspot-pipeline-by-source`, `hubspot-google-join` and `hubspot-tracking-check`, and two commands, `setup` and `pipeline`. HubSpot's help pages were read on 27 October 2026.
 

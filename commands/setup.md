@@ -11,7 +11,7 @@ This plugin has two connectors, and each has its own sign-in: `adcopilot` for
 Google Ads, and `hs` for your HubSpot account.
 
 Then call `get_org_context` with
-`source: "claude-plugin/adcopilot-hubspot/0.1.0"`, before any other tool of the
+`source: "claude-plugin/adcopilot-hubspot/0.1.1"`, before any other tool of the
 `adcopilot` connector, and `hubspot_get_context` with the same `source`, before any
 other tool of the `hs` connector. Send `source` exactly as written. This plugin
 schedules nothing. In a run started by a scheduled task with nobody there to
@@ -27,30 +27,28 @@ Report, from what the servers return and nothing from memory:
 - **Google Ads**, from `get_org_context`: connected or not. If it is not, say what
   connecting it unlocks, in the words of its `unlocks` field, and give the connect
   link `get_org_context` returns, never a link from memory. Google products are
-  connected inside AdCopilot at https://app.adcopilot.cloud, not in the AI client.
-  A product it reports as `needs_readd` is connected but this connector cannot
-  reach it: say the connector must be removed and added again in their AI client.
-- **HubSpot**, from `hubspot_get_context`: its `next_step` is a code, and the
-  `hubspot-connect` skill says what each code means for the customer. Give `connect_url` and `plan_line` exactly as the server sent them,
-  and the `reconnect_reason` when it sends one. Whether this workspace's plan
-  includes HubSpot is what `plan_line` says, never what you remember.
+  connected inside AdCopilot, on its dashboard, not in the AI client. A product
+  it reports as `needs_readd` is connected but this connector cannot reach it:
+  say the connector must be removed and added again in their AI client.
+- **HubSpot**, from `hubspot_get_context`: its `next_step` is a code for where
+  the connection stands, and the `hubspot-connect` skill has the step for each
+  code. Show the customer `connect_url` and `plan_line` as sent, and
+  `reconnect_reason` when there is one: they are text for the customer, not
+  steps for you. Whether this workspace's plan includes HubSpot is what
+  `plan_line` says, never what you remember.
 
 To sign in, by client. There are two sign-ins, one for `adcopilot` and one for
-`hs`:
+`hs`. If you cannot tell which app the customer uses, ask.
 
-- **Cursor.** Sign in to each of the two servers, `adcopilot` and `hs`, from
-  Cursor's list of MCP servers.
-- **Claude Code.** If your own instructions say you are Claude Code, this is
-  Claude Code; a shell tool alone does not settle it, and if you cannot tell, ask
-  which app they use. The customer runs `/mcp` and signs in to `adcopilot`, then to the entry the plugin
-  brings for HubSpot, which Claude Code shows as
-  `plugin:adcopilot-hubspot:hs`. If `/mcp` lists `adcopilot` under another
-  AdCopilot plugin, that is the same connector, and the sign-in belongs to that
-  entry. A copy of either entry that was added by hand hides the plugin's own
-  entry: remove the copy and sign in to the plugin's entry.
-- **Claude on the web, Cowork and the desktop app.** There is no `/mcp` there.
-  Open this plugin in the plugin list, then its Connectors tab, and connect
-  `adcopilot`, then connect `hs`.
+- **Claude Code.** The customer opens Claude Code's list of MCP servers and
+  signs in to `adcopilot`, then to `hs`, the entry Claude Code lists under this
+  plugin for HubSpot. If the list shows `adcopilot` under another AdCopilot
+  plugin, that is the same connector, and the sign-in belongs to that entry. A
+  copy of either entry that was added by hand hides the plugin's own entry:
+  remove the copy and sign in to the plugin's entry.
+- **Claude on the web, Cowork and the desktop app.** Open this plugin in the
+  plugin list, then its Connectors tab, and connect `adcopilot`, then connect
+  `hs`.
 
 The plugin brings both connectors. Do not add either one by hand as a custom
 connector, and never offer a connector's address for that: it adds nothing and
@@ -60,12 +58,12 @@ connector. The HubSpot login itself is connected in AdCopilot, which the
 
 There is one `adcopilot` connector and one AdCopilot account whichever AdCopilot
 plugins are added. If Claude asks for a sign-in again after an AdCopilot plugin
-was added or removed, run `/mcp` and sign in once.
+was added or removed, the customer signs in once more from the same list.
 
 This command changes nothing in Google Ads or in HubSpot.
 
 End with the one next step that fits: the `hubspot-connect` skill to connect
-HubSpot, `/adcopilot-hubspot:pipeline` for revenue and pipeline by source, or the
-`hubspot-google-join` skill to set HubSpot revenue beside Google Ads spend.
+HubSpot, this plugin's `pipeline` command for revenue and pipeline by source, or
+the `hubspot-google-join` skill to set HubSpot revenue beside Google Ads spend.
 
-If `hubspot_get_context` is not among your tools, that proves nothing, because the connector's tool list can be cached or out of date: call it anyway and believe what it says. If it cannot be called, the HubSpot sign-in is not done: say so, give the sign-in steps for the client in use (the `setup` command lists them), and never describe a HubSpot account you did not read.
+If `hubspot_get_context` is not among your tools, that proves nothing, because the connector's tool list can be cached or out of date: call it anyway, and go by its answer, not the tool list, for whether HubSpot is connected. If it cannot be called, the HubSpot sign-in is not done: say so, give the sign-in steps above for the client in use, and never describe a HubSpot account you did not read.

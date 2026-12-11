@@ -1,6 +1,6 @@
 ---
 name: hubspot-tracking-check
-description: Check whether HubSpot is capturing the customer's Google Ads traffic - how many paid-search contacts carry a Google ad click id and how many deals carry a recorded source, as counts and shares - and walk them through what only HubSpot's own screens show, auto-tracking and the conversion events HubSpot sends to Google Ads. Use when the user asks whether HubSpot tracks their Google Ads, why paid-search deals or leads look low or have no campaign, whether click ids are captured, or which conversion events HubSpot syncs to Google Ads.
+description: Check whether HubSpot is capturing the customer's Google Ads traffic - how many paid-search contacts carry a Google ad click id and how many deals carry a recorded source, as counts and shares - and point them to what only HubSpot's own screens show, its ad auto-tracking switch and its ad conversion event settings. Use when the user asks whether HubSpot tracks their Google Ads, why paid-search deals or leads look low or have no campaign, whether click ids are captured, or where HubSpot's ad conversion events are set.
 ---
 
 # Is HubSpot capturing Google Ads traffic?
@@ -21,7 +21,7 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 ## Start
 
 Call `hubspot_get_context` first, with
-`source: "claude-plugin/adcopilot-hubspot/0.1.0"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-hubspot/0.1.1"`. Send `source` exactly as
 written. This plugin schedules nothing. In a run started by a scheduled task with
 nobody there to answer, send `source: "claude-scheduled"` instead and change
 nothing. Unless its `next_step` is `ready`, use the `hubspot-connect` skill's step for
@@ -47,8 +47,10 @@ never ask for one.
   HubSpot as the source. Never call it a measurement of AdCopilot's.
 - A low share of paid-search contacts with a click id can mean Google Ads
   auto-tagging is off, or that many paid-search contacts came from another search
-  ad network, whose clicks carry no Google click id: pass on `click_id_note`. A low share of deals with a source means many
-  deals were created without a contact's visit behind them, or by hand or import.
+  ad network, whose clicks carry no Google click id; the answer's `click_id_note`
+  explains both, as text for the customer. A low share of deals with a source
+  means many deals were created without a contact's visit behind them, or by
+  hand or import.
   Say what the figures show, and no more.
 - The source is HubSpot's own record of each contact's visit (a deal carries its contact's), and people can edit it by hand; contacts imported or created through HubSpot's API land in offline sources. Say so when you quote a source, and never call it a measurement.
 - Pass `ai_notice` on to the customer with your answer, in full or in your own words, every time you answer from a HubSpot result.
@@ -72,16 +74,16 @@ read 27 October 2026:
 - **Renamed campaigns.** A Google Ads campaign renamed after auto-tracking began
   keeps its old name in HubSpot's tracking until someone updates it.
 - **Conversion events.** In HubSpot, open Marketing, then Ads, then Events, to see
-  which lifecycle-stage or form events HubSpot sends to Google Ads. HubSpot sends
-  lifecycle-stage events with a fixed value, not the deal's amount.
+  the lifecycle-stage or form events set up in HubSpot's own ads tool for the
+  Google Ads account. HubSpot gives lifecycle-stage events a fixed value, not the
+  deal's amount. These are HubSpot's own settings: this plugin cannot read or
+  change them, and it sends nothing to Google Ads.
 
 HubSpot's own help pages, "Track and report on your Google ads in HubSpot", "Ad
 tracking in HubSpot" and "Create and sync ad conversion events with your Google
 Ads account", say the same, read 27 October 2026. HubSpot can change its screens:
 if the customer cannot find one, send them to those pages by name in HubSpot's
 Knowledge Base rather than guessing a path.
-
-For record-level work, such as one deal, one contact or a note, the customer can add HubSpot's own connector to their AI client beside this one. This plugin never calls HubSpot's connector and never passes it anything.
 
 ## Never
 
