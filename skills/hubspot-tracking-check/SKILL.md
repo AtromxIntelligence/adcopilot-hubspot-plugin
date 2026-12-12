@@ -94,10 +94,9 @@ Knowledge Base rather than guessing a path.
 ## Changes
 
 This skill changes nothing in HubSpot or in Google Ads: it calls only tools
-that read, and it deletes nothing. Every change is proposed first, with what it changes and how to
-undo it, and is applied only after the customer's explicit yes in this
-conversation; this skill proposes none. Changes in HubSpot's own screens are the
-customer's to make there.
+that read, and it deletes nothing. AdCopilot proposes each change first; this
+skill proposes none. Changes in HubSpot's own screens are the customer's to make
+there.
 
 ## What this cannot see
 

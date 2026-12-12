@@ -125,13 +125,13 @@ is Google's. A figure you give it is labelled as yours.
   attribution or a return on the ads. It never says an ad caused a sale.
 - Save HubSpot figures in AdCopilot, or pass them to another AdCopilot tool.
 - Send conversions to Google Ads, change anything in Google Ads, or delete
-  anything.
+  anything: its skills and commands only read.
 - Read HubSpot's ads settings or conversion events: no API offers them, so the
   `hubspot-tracking-check` skill asks you to open those screens.
 
 ## Data
 
-The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in.
+The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, when you ask, writes your Google products through Google's APIs with your Google sign-in. AdCopilot proposes each change first. For a hard stop, set your AI client to ask before AdCopilot's write tools: Needs approval in Claude; in Cursor, set the run mode to Allowlist and keep them off the allowlist (Cursor's cloud agents never ask).
 
 The HubSpot connector at mcp.adcopilot.cloud/hubspot/mcp reads your HubSpot deals
 and contacts, and your leads where your HubSpot plan has them, with your own
