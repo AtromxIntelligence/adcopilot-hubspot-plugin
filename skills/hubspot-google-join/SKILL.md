@@ -21,9 +21,10 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-hubspot/0.1.1"`,
-before any other tool of the `adcopilot` connector, and `hubspot_get_context` with
-the same `source`, before any other tool of the `hs` connector. Send `source`
+Call `hubspot_get_context` with `source: "claude-plugin/adcopilot-hubspot/0.1.1"`,
+before any other tool of the `hs` connector, and `get_org_context` with the same
+`source`, before any other tool of the `adcopilot` connector, which this skill
+needs for the Google Ads side. Send `source`
 exactly as written. This plugin schedules nothing. In a run started by a
 scheduled task with nobody there to answer, send `source: "claude-scheduled"`
 instead and change nothing.

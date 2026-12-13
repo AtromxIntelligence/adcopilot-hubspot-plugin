@@ -6,8 +6,9 @@ counts and totals (revenue, pipeline and form conversions by the traffic source
 HubSpot recorded; new contacts from every source and from paid search alone),
 and to set HubSpot's revenue beside your Google Ads spend as a revenue-to-spend
 ratio for reporting.
-It works through two connectors: the AdCopilot connector, which reaches your
-Google products, and a HubSpot connector, which reads your HubSpot account.
+It works through two connectors: a HubSpot connector, which reads your HubSpot
+account, and the AdCopilot connector for your Google products, which you need
+only if you also use Google Ads.
 
 Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or endorsed by HubSpot, Inc. HubSpot is a trademark of HubSpot, Inc. Not related to other products named AdCopilot.
 
@@ -64,19 +65,20 @@ connector's own answer says what your workspace's plan includes.
 
 **Claude on the web, Cowork and the desktop app.** Open Customize, then Plugins,
 search for AdCopilot for HubSpot, and Add it. Then open the plugin's Connectors
-tab, Connect `adcopilot` and `hs`, and sign in to each.
+tab, Connect `hs` and sign in. Connect `adcopilot` too only if you also use
+Google Ads.
 
 **Claude Code.** Run `/plugin marketplace add AtromxIntelligence/adcopilot-hubspot-plugin`,
 then `/plugin install adcopilot-hubspot@adcopilot-hubspot-plugin`, then `/mcp` to
-sign in to `adcopilot` and to `hs`, which Claude Code shows as
-`plugin:adcopilot-hubspot:hs`.
+sign in to `hs`, which Claude Code shows as `plugin:adcopilot-hubspot:hs`. Sign in
+to `adcopilot` too only if you also use Google Ads.
 
-**Then, once,** connect Google Ads in AdCopilot at https://app.adcopilot.cloud,
-and connect your HubSpot login: the `setup` command gives you the link. AdCopilot
-asks HubSpot for read access to deals and contacts and to their property
-definitions, and to leads where your HubSpot plan has them. HubSpot decides who
-in your HubSpot account may install an app; if its screen refuses, ask a Super
-Admin of your HubSpot account.
+**Then, once,** connect your HubSpot login: the `setup` command gives you the
+link. AdCopilot asks HubSpot for read access to deals and contacts and to their
+property definitions, and to leads where your HubSpot plan has them. HubSpot
+decides who in your HubSpot account may install an app; if its screen refuses,
+ask a Super Admin of your HubSpot account. Only if you also use Google Ads,
+connect it in AdCopilot at https://app.adcopilot.cloud.
 
 ## Already use another AdCopilot plugin?
 
