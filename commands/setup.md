@@ -12,7 +12,7 @@ HubSpot account, and `adcopilot` for Google Ads, needed only if you also use
 Google Ads.
 
 Then call `hubspot_get_context` with
-`source: "claude-plugin/adcopilot-hubspot/0.1.1"`, before any other tool of the
+`source: "claude-plugin/adcopilot-hubspot/0.1.2"`, before any other tool of the
 `hs` connector, and `get_org_context` with the same `source`, before any other
 tool of the `adcopilot` connector. Send `source` exactly as written. This plugin
 schedules nothing. In a run started by a scheduled task with nobody there to

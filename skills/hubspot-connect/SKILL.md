@@ -23,7 +23,7 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 ## Start
 
 Call `hubspot_get_context` first, before any other HubSpot tool, with
-`source: "claude-plugin/adcopilot-hubspot/0.1.1"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-hubspot/0.1.2"`. Send `source` exactly as
 written. This plugin schedules nothing. In a run started by a scheduled task with
 nobody there to answer, send `source: "claude-scheduled"` instead and change
 nothing. It reads AdCopilot's own records, never HubSpot, and is never counted

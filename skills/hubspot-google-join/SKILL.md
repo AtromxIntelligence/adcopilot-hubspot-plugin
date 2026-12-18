@@ -21,7 +21,7 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 
 ## Start
 
-Call `hubspot_get_context` with `source: "claude-plugin/adcopilot-hubspot/0.1.1"`,
+Call `hubspot_get_context` with `source: "claude-plugin/adcopilot-hubspot/0.1.2"`,
 before any other tool of the `hs` connector, and `get_org_context` with the same
 `source`, before any other tool of the `adcopilot` connector, which this skill
 needs for the Google Ads side. Send `source`
