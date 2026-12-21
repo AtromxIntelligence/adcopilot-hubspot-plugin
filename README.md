@@ -6,8 +6,9 @@ counts and totals (revenue, pipeline and form conversions by the traffic source
 HubSpot recorded; new contacts from every source and from paid search alone),
 and to set HubSpot's revenue beside your Google Ads spend as a revenue-to-spend
 ratio for reporting.
-It works through two connectors: the AdCopilot connector, which reaches your
-Google products, and a HubSpot connector, which reads your HubSpot account.
+It works through two connectors: a HubSpot connector, which reads your HubSpot
+account, and the AdCopilot connector for your Google products, which you need
+only if you also use Google Ads.
 
 Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or endorsed by HubSpot, Inc. HubSpot is a trademark of HubSpot, Inc. Not related to other products named AdCopilot.
 
@@ -64,19 +65,20 @@ connector's own answer says what your workspace's plan includes.
 
 **Claude on the web, Cowork and the desktop app.** Open Customize, then Plugins,
 search for AdCopilot for HubSpot, and Add it. Then open the plugin's Connectors
-tab, Connect `adcopilot` and `hs`, and sign in to each.
+tab, Connect `hs` and sign in. Connect `adcopilot` too only if you also use
+Google Ads.
 
 **Claude Code.** Run `/plugin marketplace add AtromxIntelligence/adcopilot-hubspot-plugin`,
 then `/plugin install adcopilot-hubspot@adcopilot-hubspot-plugin`, then `/mcp` to
-sign in to `adcopilot` and to `hs`, which Claude Code shows as
-`plugin:adcopilot-hubspot:hs`.
+sign in to `hs`, which Claude Code shows as `plugin:adcopilot-hubspot:hs`. Sign in
+to `adcopilot` too only if you also use Google Ads.
 
-**Then, once,** connect Google Ads in AdCopilot at https://app.adcopilot.cloud,
-and connect your HubSpot login: the `setup` command gives you the link. AdCopilot
-asks HubSpot for read access to deals and contacts and to their property
-definitions, and to leads where your HubSpot plan has them. HubSpot decides who
-in your HubSpot account may install an app; if its screen refuses, ask a Super
-Admin of your HubSpot account.
+**Then, once,** connect your HubSpot login: the `setup` command gives you the
+link. AdCopilot asks HubSpot for read access to deals and contacts and to their
+property definitions, and to leads where your HubSpot plan has them. HubSpot
+decides who in your HubSpot account may install an app; if its screen refuses,
+ask a Super Admin of your HubSpot account. Only if you also use Google Ads,
+connect it in AdCopilot at https://app.adcopilot.cloud.
 
 ## Already use another AdCopilot plugin?
 
@@ -125,13 +127,13 @@ is Google's. A figure you give it is labelled as yours.
   attribution or a return on the ads. It never says an ad caused a sale.
 - Save HubSpot figures in AdCopilot, or pass them to another AdCopilot tool.
 - Send conversions to Google Ads, change anything in Google Ads, or delete
-  anything.
+  anything: its skills and commands only read.
 - Read HubSpot's ads settings or conversion events: no API offers them, so the
   `hubspot-tracking-check` skill asks you to open those screens.
 
 ## Data
 
-The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in.
+The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, when you ask, writes your Google products through Google's APIs with your Google sign-in. AdCopilot proposes each change first. For a hard stop, set your AI client to ask before AdCopilot's write tools: Needs approval in Claude; in Cursor, set the run mode to Allowlist and keep them off the allowlist (Cursor's cloud agents never ask).
 
 The HubSpot connector at mcp.adcopilot.cloud/hubspot/mcp reads your HubSpot deals
 and contacts, and your leads where your HubSpot plan has them, with your own
@@ -159,6 +161,8 @@ or write to support@adcopilot.cloud.
 To report a security problem, write to support@adcopilot.cloud rather than opening a public issue.
 
 ## Version
+
+**0.1.2 (2026-12-18)**: wording only. Sign in to `hs` first: this README, the `setup` command and the skills put the HubSpot connector first, and the `adcopilot` sign-in only if you also use Google Ads. `hubspot-google-join` says its Google Ads side needs that sign-in, and `hubspot-connect` says who can switch on a HubSpot account in AdCopilot. The older approval wording is gone. What the connectors do is unchanged.
 
 **0.1.1 (2026-12-11)**: wording only. The skills and commands say in words where to go, instead of web addresses and commands to type; the links and install steps stay in this README and in the plugin's listing. The sentences and links the HubSpot connector sends are shown to you as text, and the skills no longer suggest adding another connector. What the plugin reads, the tools it uses, and what it never does did not change.
 

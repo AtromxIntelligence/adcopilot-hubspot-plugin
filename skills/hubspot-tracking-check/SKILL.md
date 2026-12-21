@@ -21,7 +21,7 @@ Do not repeat it in later answers unless they ask what this plugin can do.
 ## Start
 
 Call `hubspot_get_context` first, with
-`source: "claude-plugin/adcopilot-hubspot/0.1.1"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-hubspot/0.1.2"`. Send `source` exactly as
 written. This plugin schedules nothing. In a run started by a scheduled task with
 nobody there to answer, send `source: "claude-scheduled"` instead and change
 nothing. Unless its `next_step` is `ready`, use the `hubspot-connect` skill's step for
@@ -94,10 +94,9 @@ Knowledge Base rather than guessing a path.
 ## Changes
 
 This skill changes nothing in HubSpot or in Google Ads: it calls only tools
-that read, and it deletes nothing. Every change is proposed first, with what it changes and how to
-undo it, and is applied only after the customer's explicit yes in this
-conversation; this skill proposes none. Changes in HubSpot's own screens are the
-customer's to make there.
+that read, and it deletes nothing. AdCopilot proposes each change first; this
+skill proposes none. Changes in HubSpot's own screens are the customer's to make
+there.
 
 ## What this cannot see
 

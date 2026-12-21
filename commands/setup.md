@@ -1,5 +1,5 @@
 ---
-description: Check both AdCopilot sign-ins, the one for Google Ads and the one for your HubSpot account, say which are connected and how to sign in to each, and say what this plugin does today.
+description: Check both AdCopilot sign-ins, the one for your HubSpot account and the one for Google Ads if you also use it, say which are connected and how to sign in to each, and say what this plugin does today.
 ---
 
 In your first answer in this conversation, say this once, as written, before
@@ -7,13 +7,14 @@ anything else:
 
 > Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, the open pipeline and form conversions by the traffic source HubSpot recorded, closed-won revenue day by day, new contacts and the lifecycle funnel from every source and from paid search alone, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's figures beside your Google Ads spend, each named with its own source, and gives a revenue-to-spend ratio for reporting only. It changes nothing in HubSpot or in Google Ads.
 
-This plugin has two connectors, and each has its own sign-in: `adcopilot` for
-Google Ads, and `hs` for your HubSpot account.
+This plugin has two connectors, and each has its own sign-in: `hs` for your
+HubSpot account, and `adcopilot` for Google Ads, needed only if you also use
+Google Ads.
 
-Then call `get_org_context` with
-`source: "claude-plugin/adcopilot-hubspot/0.1.1"`, before any other tool of the
-`adcopilot` connector, and `hubspot_get_context` with the same `source`, before any
-other tool of the `hs` connector. Send `source` exactly as written. This plugin
+Then call `hubspot_get_context` with
+`source: "claude-plugin/adcopilot-hubspot/0.1.2"`, before any other tool of the
+`hs` connector, and `get_org_context` with the same `source`, before any other
+tool of the `adcopilot` connector. Send `source` exactly as written. This plugin
 schedules nothing. In a run started by a scheduled task with nobody there to
 answer, send `source: "claude-scheduled"` instead and change nothing.
 
@@ -24,31 +25,36 @@ customer; mention anything else they name in one line at the end.
 
 Report, from what the servers return and nothing from memory:
 
-- **Google Ads**, from `get_org_context`: connected or not. If it is not, say what
-  connecting it unlocks, in the words of its `unlocks` field, and give the connect
-  link `get_org_context` returns, never a link from memory. Google products are
-  connected inside AdCopilot, on its dashboard, not in the AI client. A product
-  it reports as `needs_readd` is connected but this connector cannot reach it:
-  say the connector must be removed and added again in their AI client.
 - **HubSpot**, from `hubspot_get_context`: its `next_step` is a code for where
   the connection stands, and the `hubspot-connect` skill has the step for each
   code. Show the customer `connect_url` and `plan_line` as sent, and
   `reconnect_reason` when there is one: they are text for the customer, not
   steps for you. Whether this workspace's plan includes HubSpot is what
   `plan_line` says, never what you remember.
+- **Google Ads**, from `get_org_context`, needed only if the customer also uses
+  Google Ads: connected or not. If it is not, say what connecting it unlocks, in
+  the words of its `unlocks` field, and give the connect link `get_org_context`
+  returns, never a link from memory. Google products are
+  connected inside AdCopilot, on its dashboard, not in the AI client. A product
+  it reports as `needs_readd` is connected but this connector cannot reach it:
+  say the connector must be removed and added again in their AI client. If
+  `get_org_context` cannot be called, the `adcopilot` sign-in is not done:
+  HubSpot works without it, so say that in one line.
 
-To sign in, by client. There are two sign-ins, one for `adcopilot` and one for
-`hs`. If you cannot tell which app the customer uses, ask.
+To sign in, by client. There are two sign-ins: `hs` for HubSpot, and
+`adcopilot` only if the customer also uses Google Ads. If you cannot tell which
+app the customer uses, ask.
 
 - **Claude Code.** The customer opens Claude Code's list of MCP servers and
-  signs in to `adcopilot`, then to `hs`, the entry Claude Code lists under this
-  plugin for HubSpot. If the list shows `adcopilot` under another AdCopilot
-  plugin, that is the same connector, and the sign-in belongs to that entry. A
-  copy of either entry that was added by hand hides the plugin's own entry:
-  remove the copy and sign in to the plugin's entry.
+  signs in to `hs`, the entry Claude Code lists under this plugin for HubSpot,
+  and to `adcopilot` only if they also use Google Ads. If the list shows
+  `adcopilot` under another AdCopilot plugin, that is the same connector, and
+  the sign-in belongs to that entry. A copy of either entry that was added by
+  hand hides the plugin's own entry: remove the copy and sign in to the
+  plugin's entry.
 - **Claude on the web, Cowork and the desktop app.** Open this plugin in the
-  plugin list, then its Connectors tab, and connect `adcopilot`, then connect
-  `hs`.
+  plugin list, then its Connectors tab, and connect `hs`, and connect
+  `adcopilot` only if they also use Google Ads.
 
 The plugin brings both connectors. Do not add either one by hand as a custom
 connector, and never offer a connector's address for that: it adds nothing and
