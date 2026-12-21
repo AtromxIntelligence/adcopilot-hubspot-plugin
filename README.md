@@ -1,7 +1,7 @@
 # AdCopilot for HubSpot
 
 HubSpot CRM revenue and leads in your AI client, through AdCopilot. This plugin
-gives Claude the steps to read the HubSpot account you connect, read only, as
+gives Claude the steps to read the HubSpot account you connect, without changing it, as
 counts and totals (revenue, pipeline and form conversions by the traffic source
 HubSpot recorded; new contacts from every source and from paid search alone),
 and to set HubSpot's revenue beside your Google Ads spend as a revenue-to-spend
@@ -44,7 +44,7 @@ Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or en
 
 Every skill and command opens with this, once:
 
-> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, the open pipeline and form conversions by the traffic source HubSpot recorded, closed-won revenue day by day, new contacts and the lifecycle funnel from every source and from paid search alone, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's figures beside your Google Ads spend, each named with its own source, and gives a revenue-to-spend ratio for reporting only. It changes nothing in HubSpot or in Google Ads.
+> Today this plugin reads the HubSpot account you connect, as counts and totals: closed-won revenue, the open pipeline and form conversions by the traffic source HubSpot recorded, closed-won revenue day by day, new contacts and the lifecycle funnel from every source and from paid search alone, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's figures beside your Google Ads spend, each named with its own source, and gives a revenue-to-spend ratio for reporting only. It changes nothing in HubSpot. Its skills only read; the AdCopilot connector it brings for Google Ads can also make changes in your Google products when you ask, and AdCopilot proposes each change first.
 
 From HubSpot it never returns a person's name, an email, a phone number, a deal
 or company name, an owner, a page address or a click id's value, and it reads no
@@ -127,7 +127,9 @@ is Google's. A figure you give it is labelled as yours.
   attribution or a return on the ads. It never says an ad caused a sale.
 - Save HubSpot figures in AdCopilot, or pass them to another AdCopilot tool.
 - Send conversions to Google Ads, change anything in Google Ads, or delete
-  anything: its skills and commands only read.
+  anything, from its own skills and commands: they only read. The AdCopilot
+  connector it brings can make changes in your Google products when you ask,
+  each proposed first (see Data).
 - Read HubSpot's ads settings or conversion events: no API offers them, so the
   `hubspot-tracking-check` skill asks you to open those screens.
 
@@ -161,6 +163,8 @@ or write to support@adcopilot.cloud.
 To report a security problem, write to support@adcopilot.cloud rather than opening a public issue.
 
 ## Version
+
+**0.1.3 (2026-12-21)**: wording only. The listing, this README, the `setup` command and the skills say exactly what can change: the HubSpot connector only reads your HubSpot account, and the AdCopilot connector the plugin also brings can make changes in your Google products when you ask, each proposed first. The skills and commands still only read. What the connectors do is unchanged.
 
 **0.1.2 (2026-12-18)**: wording only. Sign in to `hs` first: this README, the `setup` command and the skills put the HubSpot connector first, and the `adcopilot` sign-in only if you also use Google Ads. `hubspot-google-join` says its Google Ads side needs that sign-in, and `hubspot-connect` says who can switch on a HubSpot account in AdCopilot. The older approval wording is gone. What the connectors do is unchanged.
 
