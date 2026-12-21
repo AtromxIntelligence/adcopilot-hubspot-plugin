@@ -15,13 +15,13 @@ one figure of AdCopilot's own.
 In your first answer in this conversation, say this once, as written, before
 anything else:
 
-> Today this plugin reads the HubSpot account you connect, read only, as counts and totals: closed-won revenue, the open pipeline and form conversions by the traffic source HubSpot recorded, closed-won revenue day by day, new contacts and the lifecycle funnel from every source and from paid search alone, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's figures beside your Google Ads spend, each named with its own source, and gives a revenue-to-spend ratio for reporting only. It changes nothing in HubSpot or in Google Ads.
+> Today this plugin reads the HubSpot account you connect, as counts and totals: closed-won revenue, the open pipeline and form conversions by the traffic source HubSpot recorded, closed-won revenue day by day, new contacts and the lifecycle funnel from every source and from paid search alone, whether HubSpot captures the Google ad click id on paid-search contacts, and new leads by stage where your HubSpot plan has them. It never returns a person's name, an email, a phone number, a deal or company name or a click id. It sets HubSpot's figures beside your Google Ads spend, each named with its own source, and gives a revenue-to-spend ratio for reporting only. It changes nothing in HubSpot. Its skills only read; the AdCopilot connector it brings for Google Ads can also make changes in your Google products when you ask, and AdCopilot proposes each change first.
 
 Do not repeat it in later answers unless they ask what this plugin can do.
 
 ## Start
 
-Call `hubspot_get_context` with `source: "claude-plugin/adcopilot-hubspot/0.1.2"`,
+Call `hubspot_get_context` with `source: "claude-plugin/adcopilot-hubspot/0.1.3"`,
 before any other tool of the `hs` connector, and `get_org_context` with the same
 `source`, before any other tool of the `adcopilot` connector, which this skill
 needs for the Google Ads side. Send `source`
